@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESAM | Denizli Stratejik Araştırmalar Merkezi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Montserrat (Başlıklar için), Open Sans (Metinler için) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        serif: ['Montserrat', 'sans-serif'], // Başlıklar için serif sınıfına atandı
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            500: '#334e68',
+                            700: '#102a43', // Kurumsal Lacivert
+                            900: '#0a192f', // Koyu Lacivert (Arka planlar)
+                        },
+                        accent: {
+                            500: '#c5a059', // Bronz/Altın Vurgu
+                            600: '#a68241',
+                        },
+                        travertine: '#f5f5f0', // Pamukkale esintili kırık beyaz
+                        secondary: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar - Minimalist */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Dropdown transition - Sharp & Formal */
+        .dropdown-menu {
+            transition: all 0.2s ease-in-out;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(5px);
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* Search overlay transition */
+        #search-overlay {
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        /* Mobile menu transitions */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 2000px;
+        }
+
+        .heading-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .heading-underline::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            bottom: -10px;
+            left: 0;
+            background-color: #c5a059;
+        }
+        .heading-underline-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Bar (Language & Quick Info) -->
+    <div class="bg-primary-900 text-gray-300 py-1.5 px-4 sm:px-6 lg:px-8 text-xs font-semibold tracking-wider">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="hidden sm:flex items-center space-x-4">
+                <span><i class="fas fa-map-marker-alt text-accent-500 mr-1"></i> Denizli, TR</span>
+                <span><i class="fas fa-envelope text-accent-500 mr-1"></i> bilgi@desam.org.tr</span>
+            </div>
+            <div class="flex items-center space-x-3 ml-auto">
+                <a href="#" class="hover:text-white transition">TR</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-white transition">EN</a>
+                <span class="text-gray-600 mx-2">|</span>
+                <a href="#" class="hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="hover:text-white"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" onclick="navigate('home', event)" class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-primary-900 text-white flex items-center justify-center font-serif font-bold text-2xl border-b-2 border-accent-500">
+                            D
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-xl leading-none text-primary-900 tracking-tight">DESAM</span>
+                            <span class="text-[9px] text-gray-500 font-semibold uppercase tracking-[0.15em] mt-1 hidden sm:block">Stratejik Araştırmalar Merkezi</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-6 items-center">
+                    
+                    <!-- Kurumsal Dropdown -->
+                    <div class="relative group h-20 flex items-center">
+                        <button class="text-[13px] font-bold uppercase tracking-wider text-primary-900 hover:text-accent-600 transition-colors flex items-center">
+                            Kurumsal <i class="fas fa-angle-down ml-1 text-xs opacity-70"></i>
+                        </button>
+                        <div class="absolute left-0 top-full w-56 bg-white border border-gray-100 shadow-lg dropdown-menu z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="navigate('hakkimizda', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Hakkımızda</a>
+                                <a href="#" onclick="navigate('vizyon-misyon', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Vizyon & Misyon</a>
+                                <a href="#" onclick="navigate('ekibimiz', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Yönetim Kurulu</a>
+                                <a href="#" onclick="navigate('tuzuk', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Tüzük ve Yapı</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Çalışma Grupları Dropdown -->
+                    <div class="relative group h-20 flex items-center">
+                        <button class="text-[13px] font-bold uppercase tracking-wider text-primary-900 hover:text-accent-600 transition-colors flex items-center">
+                            Araştırma Alanları <i class="fas fa-angle-down ml-1 text-xs opacity-70"></i>
+                        </button>
+                        <div class="absolute left-0 top-full w-64 bg-white border border-gray-100 shadow-lg dropdown-menu z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="navigate('calisma-gruplari', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 border-b border-gray-50 font-semibold">Tüm Çalışma Grupları</a>
+                                <a href="#" onclick="navigate('calisma-gruplari', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Ekonomi ve Finans</a>
+                                <a href="#" onclick="navigate('calisma-gruplari', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Hukuk ve Adalet</a>
+                                <a href="#" onclick="navigate('calisma-gruplari', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Kadın, Aile ve Çocuk</a>
+                                <a href="#" onclick="navigate('calisma-gruplari', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Sanayi ve Teknoloji</a>
+                                <a href="#" onclick="navigate('calisma-gruplari', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Strateji ve Çözüm</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yayınlar Dropdown -->
+                    <div class="relative group h-20 flex items-center">
+                        <button class="text-[13px] font-bold uppercase tracking-wider text-primary-900 hover:text-accent-600 transition-colors flex items-center">
+                            Yayınlar <i class="fas fa-angle-down ml-1 text-xs opacity-70"></i>
+                        </button>
+                        <div class="absolute left-0 top-full w-60 bg-white border border-gray-100 shadow-lg dropdown-menu z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="navigate('hazirlaniyor', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Stratejik Raporlar</a>
+                                <a href="#" onclick="navigate('hazirlaniyor', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Politika Notları</a>
+                                <a href="#" onclick="navigate('hazirlaniyor', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Analizler</a>
+                                <a href="#" onclick="navigate('hazirlaniyor', event)" class="block px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary-900 hover:pl-6 transition-all border-l-2 border-transparent hover:border-accent-500">Köşe Yazıları</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" onclick="navigate('hazirlaniyor', event)" class="text-[13px] font-bold uppercase tracking-wider text-primary-900 hover:text-accent-600 transition-colors">Faaliyetler</a>
+                    <a href="#" onclick="navigate('iletisim', event)" class="text-[13px] font-bold uppercase tracking-wider text-primary-900 hover:text-accent-600 transition-colors">İletişim</a>
+
+                    <!-- Search Icon -->
+                    <button onclick="toggleSearch()" class="text-primary-900 hover:text-accent-600 transition pl-4 border-l border-gray-200">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button & Search -->
+                <div class="flex md:hidden items-center space-x-4">
+                    <button onclick="toggleSearch()" class="text-primary-900">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-primary-900 hover:text-accent-600 focus:outline-none p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Overlay (Hidden by default) -->
+        <div id="search-overlay" class="absolute top-full left-0 w-full bg-white shadow-md border-b border-gray-200 opacity-0 pointer-events-none transition-all py-6">
+            <div class="container mx-auto px-4 flex items-center justify-center">
+                <form action="#" class="w-full max-w-3xl flex relative">
+                    <input type="text" placeholder="Rapor, analiz, yazar veya anahtar kelime arayın..." class="w-full bg-gray-50 border border-gray-300 text-gray-900 px-6 py-4 rounded-none focus:outline-none focus:ring-1 focus:ring-primary-900 font-sans text-lg">
+                    <button type="submit" class="absolute right-0 top-0 h-full px-8 bg-primary-900 text-white hover:bg-primary-700 transition font-bold uppercase text-sm tracking-wider">
+                        Ara
+                    </button>
+                </form>
+                <button onclick="toggleSearch()" class="ml-4 text-gray-500 hover:text-gray-800 text-xl"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <div class="border-b border-gray-100 py-2">
+                    <button class="mobile-dropdown-btn flex justify-between items-center w-full text-left font-serif font-bold text-gray-900 py-2 uppercase text-sm">
+                        Kurumsal <i class="fas fa-chevron-down text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div class="mobile-dropdown-content hidden pl-4 pr-2 py-2 space-y-2 border-l border-gray-200 ml-2 mt-1">
+                        <a href="#" onclick="navigate('hakkimizda', event)" class="block text-sm text-gray-600 py-1">Hakkımızda</a>
+                        <a href="#" onclick="navigate('vizyon-misyon', event)" class="block text-sm text-gray-600 py-1">Vizyon & Misyon</a>
+                        <a href="#" onclick="navigate('ekibimiz', event)" class="block text-sm text-gray-600 py-1">Yönetim Kurulu</a>
+                        <a href="#" onclick="navigate('tuzuk', event)" class="block text-sm text-gray-600 py-1">Tüzük ve Yapı</a>
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-100 py-2">
+                    <button class="mobile-dropdown-btn flex justify-between items-center w-full text-left font-serif font-bold text-gray-900 py-2 uppercase text-sm">
+                        Araştırma Alanları <i class="fas fa-chevron-down text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div class="mobile-dropdown-content hidden pl-4 pr-2 py-2 space-y-2 border-l border-gray-200 ml-2 mt-1">
+                        <a href="#" onclick="navigate('calisma-gruplari', event)" class="block text-sm text-gray-600 py-1">Tüm Alanlar</a>
+                    </div>
+                </div>
+
+                <a href="#" onclick="navigate('hazirlaniyor', event)" class="block py-3 font-serif font-bold text-gray-900 uppercase text-sm border-b border-gray-100">Yayınlar</a>
+                <a href="#" onclick="navigate('hazirlaniyor', event)" class="block py-3 font-serif font-bold text-gray-900 uppercase text-sm border-b border-gray-100">Faaliyetler</a>
+                <a href="#" onclick="navigate('iletisim', event)" class="block py-3 font-serif font-bold text-gray-900 uppercase text-sm border-b border-gray-100">İletişim</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA (PAGES) -->
+    <main class="flex-grow">
+        
+        <!-- =================== PAGE: ANA SAYFA (HOME) =================== -->
+        <div id="page-home" class="page-section">
+            
+            <!-- Hero / Manşet Section (Minimalist & Academic) -->
+            <section class="relative bg-primary-900 text-white pt-24 pb-32 flex items-center overflow-hidden">
+                <!-- Abstract geometric shapes for academic feel -->
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+                <div class="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-primary-700 to-transparent opacity-50"></div>
+                
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="max-w-3xl">
+                        <span class="text-accent-500 font-bold uppercase tracking-[0.2em] text-sm mb-4 block">Merkezefendi, Denizli</span>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6">
+                            Bölgesel Gelişim, <br/>
+                            <span class="text-gray-300 font-normal">Ulusal Strateji.</span>
+                        </h1>
+                        <p class="mt-4 text-lg text-gray-300 mb-10 leading-relaxed max-w-2xl font-light">
+                            Denizli Stratejik Araştırmalar Merkezi (DESAM); eğitim, ekonomi ve sanayi politikalarında veri odaklı araştırmalar ve bilimsel temelli çözüm önerileri sunan bağımsız bir düşünce kuruluşudur.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="navigate('hakkimizda', event)" class="px-8 py-4 bg-accent-500 text-white font-bold uppercase tracking-wider text-sm hover:bg-accent-600 transition-colors flex items-center justify-center">
+                                Kurumu Tanıyın <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <button onclick="navigate('calisma-gruplari', event)" class="px-8 py-4 border border-gray-500 text-white font-bold uppercase tracking-wider text-sm hover:bg-white hover:text-primary-900 transition-colors">
+                                Araştırma Alanları
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Araştırma Alanları (Grid Düzeni) -->
+            <section class="py-20 bg-travertine">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                        <div>
+                            <h2 class="text-3xl font-serif font-bold text-primary-900 heading-underline">Araştırma Alanları</h2>
+                            <p class="mt-6 text-gray-600 max-w-xl">Uzman araştırmacılarımız tarafından çok disiplinli yaklaşımla yürütülen temel stratejik çalışma masalarımız.</p>
+                        </div>
+                        <a href="#" onclick="navigate('calisma-gruplari', event)" class="text-accent-600 font-bold text-sm uppercase tracking-wider mt-4 md:mt-0 hover:text-primary-900 transition">Tümünü Gör <i class="fas fa-long-arrow-alt-right ml-1"></i></a>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Kart 1 -->
+                        <div class="bg-white p-8 border border-gray-200 hover:border-accent-500 transition-colors group cursor-pointer" onclick="navigate('calisma-gruplari', event)">
+                            <i class="fas fa-chart-pie text-3xl text-gray-300 group-hover:text-accent-500 transition-colors mb-6 block"></i>
+                            <h3 class="font-serif font-bold text-lg text-primary-900 mb-3">Ekonomi & Finans</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed line-clamp-3">Bölgesel ekonomik göstergeler, yatırım stratejileri ve sürdürülebilir kalkınma modelleri.</p>
+                        </div>
+                        <!-- Kart 2 -->
+                        <div class="bg-white p-8 border border-gray-200 hover:border-accent-500 transition-colors group cursor-pointer" onclick="navigate('calisma-gruplari', event)">
+                            <i class="fas fa-industry text-3xl text-gray-300 group-hover:text-accent-500 transition-colors mb-6 block"></i>
+                            <h3 class="font-serif font-bold text-lg text-primary-900 mb-3">Sanayi & Teknoloji</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed line-clamp-3">Endüstri 4.0 dönüşümü, ihracat potansiyeli ve teknoloji yoğun üretim politikaları.</p>
+                        </div>
+                        <!-- Kart 3 -->
+                        <div class="bg-white p-8 border border-gray-200 hover:border-accent-500 transition-colors group cursor-pointer" onclick="navigate('calisma-gruplari', event)">
+                            <i class="fas fa-balance-scale text-3xl text-gray-300 group-hover:text-accent-500 transition-colors mb-6 block"></i>
+                            <h3 class="font-serif font-bold text-lg text-primary-900 mb-3">Hukuk & Adalet</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed line-clamp-3">Güncel yasal düzenlemelerin sosyo-ekonomik etkileri ve adalet kurumlarının kapasitesi.</p>
+                        </div>
+                        <!-- Kart 4 -->
+                        <div class="bg-white p-8 border border-gray-200 hover:border-accent-500 transition-colors group cursor-pointer" onclick="navigate('calisma-gruplari', event)">
+                            <i class="fas fa-users text-3xl text-gray-300 group-hover:text-accent-500 transition-colors mb-6 block"></i>
+                            <h3 class="font-serif font-bold text-lg text-primary-900 mb-3">Sosyal Politikalar</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed line-clamp-3">Kadın, aile ve çocuk odaklı dezavantajlı grupların toplumsal entegrasyon analizleri.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Son Yayınlar & Raporlar (PDF İndirme) -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-serif font-bold text-primary-900 heading-underline heading-underline-center">Son Yayınlar ve Raporlar</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Rapor Kartı 1 -->
+                        <div class="border border-gray-200 flex flex-col">
+                            <div class="h-48 bg-gray-100 flex items-center justify-center border-b border-gray-200 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-primary-900 opacity-5"></div>
+                                <i class="fas fa-file-alt text-6xl text-gray-300"></i>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <div class="text-[11px] font-bold text-accent-600 uppercase tracking-wider mb-2">Strateji Raporu • Mayıs 2026</div>
+                                <h3 class="font-serif font-bold text-lg text-primary-900 mb-3 leading-snug">Denizli Tekstil Sanayisinde Yeşil Dönüşüm ve İhracat Kapasitesi</h3>
+                                <p class="text-sm text-gray-600 flex-grow mb-6 line-clamp-3">Bölgenin lokomotif sektörü tekstilin Avrupa Yeşil Mutabakatı'na uyum süreçleri ve rekabet gücü analizi.</p>
+                                <a href="#" class="inline-flex items-center text-sm font-bold text-primary-900 hover:text-accent-600 transition-colors border-t border-gray-100 pt-4">
+                                    <i class="fas fa-file-pdf text-red-600 mr-2 text-lg"></i> PDF Olarak İndir (2.4 MB)
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Rapor Kartı 2 -->
+                        <div class="border border-gray-200 flex flex-col">
+                            <div class="h-48 bg-gray-100 flex items-center justify-center border-b border-gray-200 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-primary-900 opacity-5"></div>
+                                <i class="fas fa-file-alt text-6xl text-gray-300"></i>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <div class="text-[11px] font-bold text-accent-600 uppercase tracking-wider mb-2">Politika Notu • Nisan 2026</div>
+                                <h3 class="font-serif font-bold text-lg text-primary-900 mb-3 leading-snug">Eğitimde Dijitalleşme: Bölgesel Fırsat Eşitliği Endeksi</h3>
+                                <p class="text-sm text-gray-600 flex-grow mb-6 line-clamp-3">Eğitim teknolojilerine erişimde yaşanan bölgesel farklılıklar ve karar alıcılar için öneriler.</p>
+                                <a href="#" class="inline-flex items-center text-sm font-bold text-primary-900 hover:text-accent-600 transition-colors border-t border-gray-100 pt-4">
+                                    <i class="fas fa-file-pdf text-red-600 mr-2 text-lg"></i> PDF Olarak İndir (1.8 MB)
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Rapor Kartı 3 -->
+                        <div class="border border-gray-200 flex flex-col">
+                            <div class="h-48 bg-gray-100 flex items-center justify-center border-b border-gray-200 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-primary-900 opacity-5"></div>
+                                <i class="fas fa-file-alt text-6xl text-gray-300"></i>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <div class="text-[11px] font-bold text-accent-600 uppercase tracking-wider mb-2">Analiz • Mart 2026</div>
+                                <h3 class="font-serif font-bold text-lg text-primary-900 mb-3 leading-snug">Aile İçi Dayanışma ve Güven Erozyonunun Sosyolojik Boyutu</h3>
+                                <p class="text-sm text-gray-600 flex-grow mb-6 line-clamp-3">Modernleşme sürecinde aile kurumunun karşılaştığı yapısal sorunların nicel ve nitel analizi.</p>
+                                <a href="#" class="inline-flex items-center text-sm font-bold text-primary-900 hover:text-accent-600 transition-colors border-t border-gray-100 pt-4">
+                                    <i class="fas fa-file-pdf text-red-600 mr-2 text-lg"></i> PDF Olarak İndir (3.1 MB)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-10">
+                        <button onclick="navigate('hazirlaniyor', event)" class="px-6 py-3 border border-primary-900 text-primary-900 font-bold uppercase tracking-wider text-xs hover:bg-primary-900 hover:text-white transition-colors">
+                            Tüm Arşive Göz Atın
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Denizli Odaklı Stratejik Analizler (Özel Bölüm) -->
+            <section class="py-24 bg-primary-900 text-white relative border-t-4 border-accent-500">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="inline-block bg-accent-500 text-white font-bold text-[10px] uppercase tracking-widest px-3 py-1 mb-4">Yerel Potansiyel, Küresel Vizyon</div>
+                            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-6">Denizli Odaklı Stratejik Analizler</h2>
+                            <p class="text-gray-300 leading-relaxed mb-8">
+                                Pamukkale'nin turizm potansiyelinden, köklü tekstil ve mermer sanayisine; tarımsal üretimden, bölgesel ihracat kapasitesine kadar Denizli'nin özgün dinamiklerini inceliyoruz. Şehrin geleceğini şekillendirecek veriye dayalı master plan önerileri DESAM uzmanlarınca hazırlanmaktadır.
+                            </p>
+                            <ul class="space-y-3 mb-8 text-gray-300 font-light">
+                                <li><i class="fas fa-check text-accent-500 mr-2"></i> Şehir Ekonomisi ve İstihdam Raporları</li>
+                                <li><i class="fas fa-check text-accent-500 mr-2"></i> Turizm ve Kültürel Miras Stratejileri</li>
+                                <li><i class="fas fa-check text-accent-500 mr-2"></i> Bölgesel Tarım ve Sürdürülebilirlik</li>
+                            </ul>
+                            <button onclick="navigate('calisma-gruplari', event)" class="text-accent-500 font-bold uppercase text-sm tracking-wider hover:text-white transition-colors border-b border-accent-500 pb-1">Denizli Raporlarını İncele</button>
+                        </div>
+                        <div class="relative h-64 md:h-96 bg-primary-700 border border-gray-600 flex items-center justify-center p-8 text-center shadow-2xl">
+                            <!-- Placeholder for actual Denizli/Abstract Image -->
+                            <i class="fas fa-map-marked-alt text-6xl text-gray-500 opacity-50 mb-4"></i>
+                            <p class="text-gray-400 font-serif absolute bottom-6 text-sm">Denizli Bölgesel Analiz Haritası (İllüstrasyon)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- E-Bülten / Abonelik Modülü -->
+            <section class="py-16 bg-gray-100 border-t border-gray-200">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <h2 class="text-2xl font-serif font-bold text-primary-900 mb-4">E-Bülten Aboneliği</h2>
+                        <p class="text-gray-600 mb-8">Yeni raporlar, makaleler ve politika notlarımız yayımlandığında e-posta üzerinden haberdar olun.</p>
+                        <form action="#" class="flex flex-col sm:flex-row max-w-2xl mx-auto border border-gray-300 bg-white p-1">
+                            <input type="email" placeholder="Kurumsal veya kişisel e-posta adresiniz" class="flex-grow px-4 py-3 bg-transparent focus:outline-none text-gray-800 font-sans">
+                            <button type="button" class="px-8 py-3 bg-primary-900 text-white font-bold uppercase text-sm tracking-wider hover:bg-primary-700 transition">
+                                Abone Ol
+                            </button>
+                        </form>
+                        <p class="text-[11px] text-gray-400 mt-4">Kişisel verileriniz KVKK kapsamında korunmaktadır. İstediğiniz zaman abonelikten ayrılabilirsiniz.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================== PAGE: HAKKIMIZDA =================== -->
+        <div id="page-hakkimizda" class="page-section hidden">
+            <div class="bg-primary-900 py-16 border-b-4 border-accent-500">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-serif font-bold text-white">Kurumsal Tanıtım</h1>
+                    <p class="text-accent-500 mt-3 font-semibold uppercase tracking-widest text-sm">DESAM Hakkında Bilmeniz Gerekenler</p>
+                </div>
+            </div>
+            
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl mx-auto">
+                        <h2 class="text-3xl font-serif font-bold text-primary-900 mb-8 heading-underline">Hakkımızda</h2>
+                        <div class="prose prose-lg text-gray-600 font-light text-justify leading-relaxed">
+                            <p class="mb-6">
+                                <strong class="text-primary-900 font-semibold">Denizli Stratejik Araştırmalar Derneği (DESAM)</strong> olarak, kurulduğumuz günden bu yana bölgesel ve ulusal düzeyde toplumsal fayda üretme vizyonuyla, tarafsız ve bilimsel nitelikli bir düşünce kuruluşu (think tank) olarak faaliyet göstermekteyiz.
+                            </p>
+                            <p class="mb-6">
+                                Misyonumuz, vizyonumuz ve benimsediğimiz evrensel değerlerle kurum kimliğimizin temelini oluştururken; tamamen veri odaklı, analitik ve akademik bir perspektif sunmayı amaçlıyoruz. Siyasi ve ekonomik bağımsızlığımızı tüzüğümüz ve organlarımız güvence altına alır. 
+                            </p>
+                            <p>
+                                Ekibimiz ise, farklı disiplinlerden gelen uzmanların, bilimsel yaklaşım ve toplumsal sorumluluk bilinciyle ortak akıl ürettiği stratejik bir beyin takımıdır. Amacımız sadece sorunları tespit etmek değil, karar alıcılara uygulanabilir, yenilikçi politika notları sunmaktır.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================== PAGE: VİZYON MİSYON =================== -->
+        <div id="page-vizyon-misyon" class="page-section hidden">
+            <div class="bg-primary-900 py-16 border-b-4 border-accent-500">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-serif font-bold text-white">Vizyon & Misyon</h1>
+                    <p class="text-accent-500 mt-3 font-semibold uppercase tracking-widest text-sm">Temel Prensiplerimiz ve Gelecek Hedeflerimiz</p>
+                </div>
+            </div>
+
+            <section class="py-20 bg-travertine">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+                        <div class="bg-white p-12 border border-gray-200">
+                            <h3 class="text-2xl font-serif font-bold text-primary-900 mb-6 heading-underline">Misyonumuz</h3>
+                            <p class="text-gray-600 leading-relaxed font-light text-justify">
+                                Sivil toplum faaliyetlerinin etkinleştirilmesini sağlamak, sorunları tespitle birlikte çözümler geliştirmek, Türkiye’nin ekonomik kalkınmasını ve kaynaklarının verimli kullanılmasını artırıcı araştırmalar yapmak. Çocuk, genç ve dezavantajlı bireylerin ön planda olduğu aile temelli, toplumsal dayanışma, maneviyat, güven ve sorumluluk ilkeleriyle kalıcı çözümler bulmak; gönüllülük ve sosyal inovasyon odaklı bilimsel katkılarla ulusal ve uluslararası iletişim ağı oluşturarak toplumsal fayda üretmektir.
+                            </p>
+                        </div>
+                        <div class="bg-white p-12 border border-gray-200">
+                            <h3 class="text-2xl font-serif font-bold text-primary-900 mb-6 heading-underline">Vizyonumuz</h3>
+                            <p class="text-gray-600 leading-relaxed font-light text-justify">
+                                Denizli merkezli olmak üzere, ulusal ve uluslararası alanda stratejik araştırmaları ve bilimsel katkılarıyla kamuoyuna ve politika yapıcılara ışık tutan, toplumsal sorunlara sürdürülebilir ve yenilikçi çözümler üreten, gönüllülük ve sosyal inovasyon odaklı öncü bir düşünce ve araştırma merkezi olmak.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto">
+                        <h3 class="text-2xl font-serif font-bold text-primary-900 mb-10 text-center heading-underline heading-underline-center">Kurumsal Değerlerimiz</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                            <div class="flex items-start p-4 border-b border-gray-200">
+                                <span class="text-accent-500 font-bold mr-4">01.</span>
+                                <div><strong class="block text-primary-900 font-serif">Bilimsellik ve Nesnellik</strong> <span class="text-gray-500 text-sm font-light">Tarafsız ve veri odaklı analizler sunarız.</span></div>
+                            </div>
+                            <div class="flex items-start p-4 border-b border-gray-200">
+                                <span class="text-accent-500 font-bold mr-4">02.</span>
+                                <div><strong class="block text-primary-900 font-serif">Toplumsal Fayda</strong> <span class="text-gray-500 text-sm font-light">Somut katkı sağlamayı hedefleriz.</span></div>
+                            </div>
+                            <div class="flex items-start p-4 border-b border-gray-200">
+                                <span class="text-accent-500 font-bold mr-4">03.</span>
+                                <div><strong class="block text-primary-900 font-serif">Şeffaflık ve Hesap Verebilirlik</strong> <span class="text-gray-500 text-sm font-light">Paydaşlarımıza karşı şeffafız.</span></div>
+                            </div>
+                            <div class="flex items-start p-4 border-b border-gray-200">
+                                <span class="text-accent-500 font-bold mr-4">04.</span>
+                                <div><strong class="block text-primary-900 font-serif">İnovasyon ve Girişimcilik</strong> <span class="text-gray-500 text-sm font-light">Sosyal inovasyonu teşvik ederiz.</span></div>
+                            </div>
+                            <div class="flex items-start p-4 border-b border-gray-200">
+                                <span class="text-accent-500 font-bold mr-4">05.</span>
+                                <div><strong class="block text-primary-900 font-serif">Dayanışma ve Kapsayıcılık</strong> <span class="text-gray-500 text-sm font-light">Toplumun tüm kesimlerini kucaklarız.</span></div>
+                            </div>
+                            <div class="flex items-start p-4 border-b border-gray-200">
+                                <span class="text-accent-500 font-bold mr-4">06.</span>
+                                <div><strong class="block text-primary-900 font-serif">Güven ve Sorumluluk</strong> <span class="text-gray-500 text-sm font-light">İstikrar ilkeleriyle çalışırız.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================== PAGE: EKİBİMİZ =================== -->
+        <div id="page-ekibimiz" class="page-section hidden">
+            <div class="bg-primary-900 py-16 border-b-4 border-accent-500">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-serif font-bold text-white">Yönetim Kurulu</h1>
+                    <p class="text-accent-500 mt-3 font-semibold uppercase tracking-widest text-sm">DESAM'a Yön Veren Araştırmacı Kadro</p>
+                </div>
+            </div>
+
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 font-light">
+                        DESAM, alanında yetkin, veri analizi ve strateji oluşturma kabiliyeti yüksek, toplumsal fayda odaklı bir akademik/profesyonel ekiple çalışmalarını yürütmektedir. Şeffaflık ilkemiz gereği yönetim kurulumuz aşağıda listelenmiştir.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                        <!-- Üye Şablonu (Resmi Görünüm) -->
+                        <div class="text-center group">
+                            <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full mb-4 border border-gray-200 flex items-center justify-center text-4xl text-gray-300 group-hover:border-accent-500 transition-colors">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold text-primary-900">Şendoğan ŞAHİN</h3>
+                            <p class="text-accent-600 font-bold text-[11px] uppercase tracking-wider mb-2">Geçici YK Başkanı</p>
+                            <p class="text-sm text-gray-500 px-2 font-light">Bölgesel Ekonomik Gelişim & Stratejik Planlama uzmanı.</p>
+                        </div>
+                        
+                        <div class="text-center group">
+                            <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full mb-4 border border-gray-200 flex items-center justify-center text-4xl text-gray-300 group-hover:border-accent-500 transition-colors">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold text-primary-900">Sabri DEMİR</h3>
+                            <p class="text-accent-600 font-bold text-[11px] uppercase tracking-wider mb-2">Başkan Yardımcısı</p>
+                            <p class="text-sm text-gray-500 px-2 font-light">Kamu Politikaları ve Yönetim Bilimleri uzmanı.</p>
+                        </div>
+
+                        <div class="text-center group">
+                            <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full mb-4 border border-gray-200 flex items-center justify-center text-4xl text-gray-300 group-hover:border-accent-500 transition-colors">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold text-primary-900">Ümmügülsüm KARADAYI</h3>
+                            <p class="text-accent-600 font-bold text-[11px] uppercase tracking-wider mb-2">YK Sekreteri</p>
+                            <p class="text-sm text-gray-500 px-2 font-light">Proje Geliştirme ve Sivil Toplum Ağı koordinatörü.</p>
+                        </div>
+
+                        <div class="text-center group">
+                            <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full mb-4 border border-gray-200 flex items-center justify-center text-4xl text-gray-300 group-hover:border-accent-500 transition-colors">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold text-primary-900">Fatma Çimen AYCAN</h3>
+                            <p class="text-accent-600 font-bold text-[11px] uppercase tracking-wider mb-2">YK Saymanı</p>
+                            <p class="text-sm text-gray-500 px-2 font-light">Finansal Yönetim ve Bütçe Planlama direktörü.</p>
+                        </div>
+
+                        <div class="text-center group">
+                            <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full mb-4 border border-gray-200 flex items-center justify-center text-4xl text-gray-300 group-hover:border-accent-500 transition-colors">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold text-primary-900">Servet KARAC</h3>
+                            <p class="text-accent-600 font-bold text-[11px] uppercase tracking-wider mb-2">YK Üyesi</p>
+                            <p class="text-sm text-gray-500 px-2 font-light">Sosyal Hizmetler ve Toplumsal Dayanışma araştırmacısı.</p>
+                        </div>
+
+                        <div class="text-center group">
+                            <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full mb-4 border border-gray-200 flex items-center justify-center text-4xl text-gray-300 group-hover:border-accent-500 transition-colors">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold text-primary-900">Hamza ÖZKURT</h3>
+                            <p class="text-accent-600 font-bold text-[11px] uppercase tracking-wider mb-2">YK Üyesi</p>
+                            <p class="text-sm text-gray-500 px-2 font-light">Gençlik Çalışmaları ve Eğitim Stratejileri masası lideri.</p>
+                        </div>
+
+                        <div class="text-center group">
+                            <div class="w-32 h-32 mx-auto bg-gray-100 rounded-full mb-4 border border-gray-200 flex items-center justify-center text-4xl text-gray-300 group-hover:border-accent-500 transition-colors">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="text-lg font-serif font-bold text-primary-900">Necmi KILIÇ</h3>
+                            <p class="text-accent-600 font-bold text-[11px] uppercase tracking-wider mb-2">YK Üyesi</p>
+                            <p class="text-sm text-gray-500 px-2 font-light">Kültürel Miras ve Sanat Stratejileri araştırmacısı.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================== PAGE: TÜZÜK =================== -->
+        <div id="page-tuzuk" class="page-section hidden">
+            <div class="bg-primary-900 py-16 border-b-4 border-accent-500">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-serif font-bold text-white">Tüzük ve Kurumsal Yapı</h1>
+                    <p class="text-accent-500 mt-3 font-semibold uppercase tracking-widest text-sm">Yasal Çerçeve ve Şeffaflık İlkesi</p>
+                </div>
+            </div>
+
+            <section class="py-20 bg-travertine">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 font-light">
+                        DESAM, Dernekler Kanunu ve ilgili mevzuat çerçevesinde faaliyet gösteren yasal bir kuruluştur. Merkezimizin kurumsal işleyişi şeffaflık, denetlenebilirlik ve akademik bağımsızlık ilkelerine dayanır.
+                    </p>
+
+                    <div class="max-w-4xl mx-auto bg-white border border-gray-200 shadow-sm p-8 md:p-12">
+                        <div class="space-y-10">
+                            <div>
+                                <h4 class="font-serif font-bold text-xl text-primary-900 mb-3 border-b border-gray-100 pb-2">Madde 1: Derneğin Adı ve Merkezi</h4>
+                                <p class="text-sm text-gray-600 font-light"><strong>Adı:</strong> DENİZLİ STRATEJİK ARAŞTIRMALAR DERNEĞİ <br><strong>Kısa Adı:</strong> DESAM <br><strong>Merkezi:</strong> DENİZLİ (Şube açılmayacaktır.)</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-serif font-bold text-xl text-primary-900 mb-3 border-b border-gray-100 pb-2">Madde 6-11: Dernek Organları</h4>
+                                <ul class="text-sm text-gray-600 font-light space-y-2">
+                                    <li><strong class="text-gray-800">Genel Kurul:</strong> En yetkili karar organıdır. 3 yılda bir toplanır.</li>
+                                    <li><strong class="text-gray-800">Yönetim Kurulu:</strong> Yedi asıl, yedi yedek üyeden oluşur. Derneği temsil eder.</li>
+                                    <li><strong class="text-gray-800">Denetim Kurulu:</strong> Üç asıl, üç yedek üyeden oluşur. Kurum içi denetimi sağlar.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="font-serif font-bold text-xl text-primary-900 mb-3 border-b border-gray-100 pb-2">Madde 3-5: Üyelik İşlemleri</h4>
+                                <p class="text-sm text-gray-600 font-light">Fiil ehliyetine sahip, düşünce kuruluşunun evrensel ilkelerini ve amaçlarını benimseyenler üye olabilir. Başvurular yönetim kurulunca 30 gün içinde karara bağlanır.</p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-serif font-bold text-xl text-primary-900 mb-3 border-b border-gray-100 pb-2">Madde 12-14: Mali Yapı ve Şeffaflık</h4>
+                                <p class="text-sm text-gray-600 font-light">Gelirler; üye aidatları (Giriş: 100 TL, Aylık: 100 TL), fon destekleri, bağışlar ve akademik etkinlik gelirlerinden oluşur. İşletme hesabı esasına göre şeffaf ve denetime açık defter tutulur.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================== PAGE: İLETİŞİM =================== -->
+        <div id="page-iletisim" class="page-section hidden">
+            <div class="bg-primary-900 py-16 border-b-4 border-accent-500">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-serif font-bold text-white">İletişim</h1>
+                    <p class="text-accent-500 mt-3 font-semibold uppercase tracking-widest text-sm">Görüş ve Veri Paylaşımı İçin</p>
+                </div>
+            </div>
+
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="border border-gray-200 max-w-5xl mx-auto flex flex-col lg:flex-row">
+                        
+                        <!-- Sol Bilgi Alanı -->
+                        <div class="bg-gray-50 p-10 lg:p-14 lg:w-2/5 border-b lg:border-b-0 lg:border-r border-gray-200">
+                            <h2 class="text-2xl font-serif font-bold text-primary-900 mb-8 heading-underline">Merkez Ofis</h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <span class="block text-[11px] font-bold text-accent-600 uppercase tracking-wider mb-1">Adres</span>
+                                    <p class="text-gray-700 text-sm font-light leading-relaxed">Sırakapılar Mah. Gazi Mustafa Kemal Blv. No:123<br>Merkezefendi / Denizli, Türkiye</p>
+                                </div>
+                                
+                                <div>
+                                    <span class="block text-[11px] font-bold text-accent-600 uppercase tracking-wider mb-1">Telefon</span>
+                                    <p class="text-gray-700 text-sm font-light">+90 (258) 000 00 00</p>
+                                </div>
+
+                                <div>
+                                    <span class="block text-[11px] font-bold text-accent-600 uppercase tracking-wider mb-1">E-Posta</span>
+                                    <p class="text-gray-700 text-sm font-light">bilgi@desam.org.tr</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-12 pt-8 border-t border-gray-200">
+                                <span class="block text-[11px] font-bold text-accent-600 uppercase tracking-wider mb-4">Sosyal Ağlar</span>
+                                <div class="flex space-x-4 text-primary-900">
+                                    <a href="#" class="hover:text-accent-500 transition text-lg"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="hover:text-accent-500 transition text-lg"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="hover:text-accent-500 transition text-lg"><i class="fab fa-youtube"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sağ Form Alanı -->
+                        <div class="p-10 lg:p-14 lg:w-3/5 bg-white">
+                            <h3 class="text-2xl font-serif font-bold text-primary-900 mb-6">Kurumsal İletişim Formu</h3>
+                            <p class="text-sm text-gray-500 mb-8 font-light">Araştırma talepleri, medya görüşmeleri veya genel sorularınız için formu kullanabilirsiniz.</p>
+                            
+                            <form action="#" class="space-y-5">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1">Ad Soyad / Kurum</label>
+                                        <input type="text" class="w-full px-4 py-3 border border-gray-300 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary-900 transition font-sans text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1">E-Posta Adresi</label>
+                                        <input type="email" class="w-full px-4 py-3 border border-gray-300 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary-900 transition font-sans text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1">Konu Başlığı</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary-900 transition font-sans text-sm text-gray-700">
+                                        <option>Genel Bilgi Talebi</option>
+                                        <option>Basın / Medya Görüşmesi</option>
+                                        <option>Rapor / Veri Talebi</option>
+                                        <option>Ortak Proje Önerisi</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1">Mesajınız</label>
+                                    <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary-900 transition font-sans text-sm resize-none"></textarea>
+                                </div>
+                                <button type="button" class="px-8 py-3 bg-primary-900 text-white font-bold uppercase tracking-wider text-sm hover:bg-primary-700 transition">Mesajı Gönder</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================== PAGE: HAZIRLANIYOR =================== -->
+        <div id="page-hazirlaniyor" class="page-section hidden">
+            <div class="flex-grow flex flex-col items-center justify-center py-32">
+                <div class="w-20 h-20 border-2 border-gray-200 rounded-full flex items-center justify-center text-3xl text-gray-300 mb-6">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2 class="text-3xl font-serif font-bold text-primary-900 mb-2">İçerik Hazırlanıyor</h2>
+                <p class="text-gray-500 mb-8 font-light max-w-md text-center">Stratejik rapor ve analiz verileri uzman heyetimiz tarafından yayına hazırlanmaktadır.</p>
+                <button onclick="navigate('home', event)" class="text-accent-600 font-bold uppercase text-sm tracking-wider hover:text-primary-900 transition border-b border-accent-600 pb-1">
+                    Ana Sayfaya Dön
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-gray-400 py-12 border-t-4 border-accent-500 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <div class="w-10 h-10 bg-transparent border border-gray-600 text-gray-500 mx-auto flex items-center justify-center font-serif font-bold text-xl mb-6">
+                D
+            </div>
+            <p class="text-sm font-light mb-2">Denizli Stratejik Araştırmalar Merkezi &copy; 2026. Tüm hakları saklıdır.</p>
+            <p class="text-[11px] tracking-wider uppercase">Bağımsız • Bilimsel • Veri Odaklı</p>
+        </div>
+    </footer>
+
+    <!-- Scripts for Routing, Mobile Menu & Search -->
+    <script>
+        // SPA Routing (Multi-page simulation)
+        function navigate(pageId, event) {
+            if(event) event.preventDefault();
+
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show target page
+            const targetPage = document.getElementById('page-' + pageId);
+            if(targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenu && mobileMenu.classList.contains('open')) {
+                mobileMenu.classList.remove('open');
+                const icon = document.getElementById('mobile-menu-btn').querySelector('i');
+                if(icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+            
+            // Close search overlay if open
+            document.getElementById('search-overlay').classList.remove('opacity-100', 'pointer-events-auto');
+            document.getElementById('search-overlay').classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Toggle Search Overlay
+        function toggleSearch() {
+            const overlay = document.getElementById('search-overlay');
+            if(overlay.classList.contains('opacity-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100', 'pointer-events-auto');
+                overlay.querySelector('input').focus();
+            } else {
+                overlay.classList.remove('opacity-100', 'pointer-events-auto');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // Mobile Menu Toggle logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = mobileMenuBtn.querySelector('i');
+            if(mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Mobile Accordion Dropdowns logic
+        const mobileDropdownBtns = document.querySelectorAll('.mobile-dropdown-btn');
+        mobileDropdownBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.nextElementSibling.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
